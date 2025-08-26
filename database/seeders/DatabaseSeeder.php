@@ -14,7 +14,12 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            LevelSeeder::class
+            LevelSeeder::class,
+            AdminSeeder::class,
+            PetugasSeeder::class,
+            MasyarakatSeeder::class,
+            BarangSeeder::class,
+            BidSeeder::class
         ]);
     }
 }

@@ -14,6 +14,7 @@
         <div class="text-white text-sm space-y-2">
             <p>Belum punya akun?</p>
             <a href="{{ route('register') }}" class="underline block">Create Account</a>
+            <a href="{{ route('login.info') }}" class="underline block">ℹ️ Info Sistem Login</a>
             <a href="{{ route('landing') }}" class="underline block">← Kembali ke Landing Page</a>
         </div>
     </div>
@@ -21,15 +22,12 @@
     <div class="w-1/2 flex items-center justify-center">
         <form id="loginForm" class="w-[80%] max-w-md space-y-6">
             <h2 class="text-3xl font-bold text-[#743f00]">Login</h2>
+            <p class="text-sm text-gray-600 mb-4">Masuk untuk semua role: Admin, Petugas, atau Masyarakat</p>
+
             <div>
                 <label class="block text-sm font-semibold text-[#743f00]">Username</label>
-                <input type="text" name="username" required placeholder="bayu123"
+                <input type="text" name="username" required placeholder="admin / petugas / username"
                     class="w-full px-4 py-2 mt-1 border rounded-md bg-[#e9c176] focus:outline-none focus:ring-2 focus:ring-[#743f00]">
-            </div>
-            <div>
-                <label class="block text-sm font-semibold text-[#743f00]">Email</label>
-                <input type="email" name="email" placeholder="e.g. example@mail.com"
-                    class="w-full px-4 py-2 mt-1 border rounded-md bg-[#e9c176] focus:outline-none focus:ring-2 focus:ring-[#743f00]" required>
             </div>
 
             <div>
@@ -42,6 +40,16 @@
 
             <button type="submit"
                 class="w-full bg-[#e9c176] text-[#743f00] font-semibold py-2 rounded-md shadow hover:shadow-lg">Login</button>
+
+            <!-- Info Login Default -->
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-4">
+                <h3 class="font-semibold text-blue-800 mb-2">Login Default:</h3>
+                <div class="text-sm text-blue-700 space-y-1">
+                    <p><strong>Admin:</strong> username: admin, password: admin123</p>
+                    <p><strong>Petugas:</strong> username: petugas, password: petugas123</p>
+                    <p><strong>Masyarakat:</strong> Daftar akun baru atau gunakan akun yang sudah ada</p>
+                </div>
+            </div>
         </form>
     </div>
 
@@ -50,12 +58,11 @@
             e.preventDefault();
 
             const username = this.username.value;
-            const email = this.email.value;
             const password = this.password.value;
             const errorBox = document.getElementById('errorMessage');
 
             try {
-                const response = await fetch('/api/masyarakat/login', {
+                const response = await fetch('/api/login', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -63,7 +70,6 @@
                     },
                     body: JSON.stringify({
                         username: username,
-                        email: email,
                         password: password
                     })
                 });
@@ -71,14 +77,29 @@
                 const result = await response.json();
 
                 if (response.ok) {
-                    localStorage.setItem('token', result.token);  // ⬅️ Simpan token
-                    localStorage.setItem('role', result.role);    // ⬅️ Simpan role (jika dikirim oleh backend)
-                    alert('Login berhasil!');
-                    window.location.href = '{{ route("dashboard") }}';
+                    // Simpan data login
+                    localStorage.setItem('token', result.data.token);
+                    localStorage.setItem('role', result.data.role);
+                    localStorage.setItem('user_data', JSON.stringify(result.data.user));
+
+                    // Redirect berdasarkan role
+                    const role = result.data.role;
+                    let redirectUrl = '';
+
+                    if (role === 'administrator') {
+                        redirectUrl = '{{ route("admin.dashboard") }}';
+                    } else if (role === 'petugas') {
+                        redirectUrl = '{{ route("petugas.dashboard") }}';
+                    } else if (role === 'masyarakat') {
+                        redirectUrl = '{{ route("user.dashboard") }}';
+                    } else {
+                        redirectUrl = '{{ route("dashboard") }}'; // fallback
                     }
-                    else {
+
+                    alert(`Login berhasil sebagai ${role}!`);
+                    window.location.href = redirectUrl;
+                } else {
                     if (result.errors) {
-                        // Tampilkan semua pesan error validasi
                         const messages = Object.values(result.errors).flat().join('<br>');
                         errorBox.innerHTML = messages;
                     } else {

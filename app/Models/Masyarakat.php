@@ -34,4 +34,14 @@ class Masyarakat extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function barangs()
+    {
+        return $this->hasMany(Barang::class, 'id_user', 'id_user');
+    }
+
+    public function bids()
+    {
+        return $this->hasMany(Bid::class, 'id_user', 'id_user');
+    }
 }

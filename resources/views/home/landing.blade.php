@@ -2,18 +2,6 @@
 
 @section('content')
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Landing Page - AuctoBid</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-white min-h-screen">
-
-    
-
     <!-- Banner -->
     <section class="bg-[#d4a856] text-white py-20 px-4 text-center">
         <img src="{{ asset('logo.png') }}" alt="Logo" class="w-24 h-24 mb-6 rounded-full shadow-lg mx-auto">
@@ -29,6 +17,11 @@
             <a href="{{ route('login') }}" class="border border-white px-6 py-2 rounded-lg font-semibold hover:bg-white hover:text-[#d4a856]">
                 Masuk
             </a>
+        </div>
+        <div class="mt-4">
+            <p class="text-white text-sm">
+                Satu halaman login untuk semua role: Admin, Petugas, dan Masyarakat
+            </p>
         </div>
     </section>
 
@@ -61,6 +54,17 @@
     </a>
 </div>
 
+    </section>
+    
+    <!-- Tombol Lelang -->
+    <section class="bg-gray-100 py-8 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-2xl font-bold text-[#1a237e] mb-4">Ikuti Lelang Sekarang</h2>
+            <p class="text-gray-600 mb-6">Jual barang Anda atau tawar barang orang lain di platform lelang kami</p>
+            <a href="{{ route('lelang.index') }}" class="bg-[#1a237e] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#0a136e]">
+                Lihat Semua Lelang
+            </a>
+        </div>
     </section>
 
     <!-- Cara Penawaran Lelang -->
@@ -106,7 +110,5 @@
         </div>
     </div>
 </section>
-</body>
-</html>
 
 @endsection

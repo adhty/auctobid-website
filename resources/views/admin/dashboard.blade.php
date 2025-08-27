@@ -1,91 +1,183 @@
-@extends('layouts.app')
+{{-- Template: AdminLTE-Style Dashboard --}}
+@extends('layouts.dashboard-template')
 
-@section('content')
-<div class="p-8">
-    <div class="flex justify-between items-center mb-6">
-        <h1 class="text-3xl font-bold text-[#1a237e]">Dashboard Administrator</h1>
+@section('title', 'Admin Dashboard')
+@section('dashboard-title', 'Administrator Panel')
+@section('user-color', 'red')
+@section('user-initial', 'A')
+@section('user-name', 'Administrator')
+@section('user-role', 'System Admin')
+@section('role-color', 'red')
+@section('role-icon', '👑')
+@section('role-name', 'Administrator')
+@section('role-description', 'Full system control')
+@section('page-title', 'Dashboard Administrator')
+@section('page-description', 'Kelola seluruh sistem AUCTOBID dengan akses penuh')
+
+@section('sidebar-menu')
+    <a href="{{ route('admin.dashboard') }}" class="flex items-center px-4 py-2 text-red-700 bg-red-100 rounded-lg">
+        <i class="fas fa-tachometer-alt mr-3"></i>
+        Dashboard
+    </a>
+    <a href="{{ route('admin.features') }}" class="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+        <i class="fas fa-cogs mr-3"></i>
+        Fitur Sistem
+    </a>
+    <a href="{{ route('admin.setup') }}" class="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+        <i class="fas fa-tools mr-3"></i>
+        Setup Sistem
+    </a>
+    <a href="{{ route('admin.privilege') }}" class="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+        <i class="fas fa-shield-alt mr-3"></i>
+        Privilege
+    </a>
+    <a href="{{ route('lelang.create') }}" class="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+        <i class="fas fa-plus mr-3"></i>
+        Input Barang
+    </a>
+@endsection
+
+@section('page-actions')
+    <a href="{{ route('admin.setup') }}" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+        <i class="fas fa-tools mr-1"></i>
+        Setup
+    </a>
+@endsection
+
+@section('stats-cards')
+    <!-- Stats Card 1 -->
+    <div class="bg-gradient-to-r from-red-500 to-red-600 text-white p-6 rounded-lg shadow-lg">
+        <div class="flex items-center justify-between">
+            <div>
+                <div class="text-2xl font-bold">150</div>
+                <div class="text-sm opacity-90">Total Users</div>
+            </div>
+            <div class="text-3xl opacity-80">
+                <i class="fas fa-users"></i>
+            </div>
+        </div>
     </div>
-    
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+
+    <!-- Stats Card 2 -->
+    <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6 rounded-lg shadow-lg">
+        <div class="flex items-center justify-between">
+            <div>
+                <div class="text-2xl font-bold">25</div>
+                <div class="text-sm opacity-90">Active Auctions</div>
+            </div>
+            <div class="text-3xl opacity-80">
+                <i class="fas fa-gavel"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Card 3 -->
+    <div class="bg-gradient-to-r from-green-500 to-green-600 text-white p-6 rounded-lg shadow-lg">
+        <div class="flex items-center justify-between">
+            <div>
+                <div class="text-2xl font-bold">1,250</div>
+                <div class="text-sm opacity-90">Total Bids</div>
+            </div>
+            <div class="text-3xl opacity-80">
+                <i class="fas fa-hand-holding-usd"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Card 4 -->
+    <div class="bg-gradient-to-r from-purple-500 to-purple-600 text-white p-6 rounded-lg shadow-lg">
+        <div class="flex items-center justify-between">
+            <div>
+                <div class="text-2xl font-bold">Rp 2.5M</div>
+                <div class="text-sm opacity-90">Total Revenue</div>
+            </div>
+            <div class="text-3xl opacity-80">
+                <i class="fas fa-chart-line"></i>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@section('main-content')
+    <!-- Quick Actions -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <!-- Privilege Management Card -->
-        <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+        <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow border-l-4 border-red-500">
             <div class="flex items-center mb-4">
-                <div class="bg-blue-100 p-3 rounded-full">
-                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                    </svg>
+                <div class="bg-red-100 p-3 rounded-full">
+                    <i class="fas fa-shield-alt text-red-600"></i>
                 </div>
                 <h3 class="text-lg font-semibold text-gray-800 ml-3">Privilege Management</h3>
             </div>
             <p class="text-gray-600 mb-4">Kelola hak akses dan privilege untuk setiap role dalam sistem</p>
-            <a href="{{ route('admin.privilege') }}" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+            <a href="{{ route('admin.privilege') }}" class="inline-flex items-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors w-full justify-center">
                 <span>Lihat Privilege</span>
-                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
+                <i class="fas fa-arrow-right ml-2"></i>
             </a>
         </div>
 
         <!-- User Management Card -->
-        <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+        <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow border-l-4 border-green-500">
             <div class="flex items-center mb-4">
                 <div class="bg-green-100 p-3 rounded-full">
-                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
-                    </svg>
+                    <i class="fas fa-users text-green-600"></i>
                 </div>
                 <h3 class="text-lg font-semibold text-gray-800 ml-3">User Management</h3>
             </div>
             <p class="text-gray-600 mb-4">Kelola pengguna, petugas, dan administrator sistem</p>
-            <a href="#" class="inline-flex items-center px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+            <a href="#" class="inline-flex items-center px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors w-full justify-center">
                 <span>Kelola User</span>
-                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
+                <i class="fas fa-arrow-right ml-2"></i>
             </a>
         </div>
 
-        <!-- Reports Card -->
-        <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+        <!-- System Setup Card -->
+        <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow border-l-4 border-purple-500">
             <div class="flex items-center mb-4">
                 <div class="bg-purple-100 p-3 rounded-full">
-                    <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-                    </svg>
+                    <i class="fas fa-tools text-purple-600"></i>
                 </div>
-                <h3 class="text-lg font-semibold text-gray-800 ml-3">Generate Reports</h3>
+                <h3 class="text-lg font-semibold text-gray-800 ml-3">System Setup</h3>
             </div>
-            <p class="text-gray-600 mb-4">Generate laporan lelang dan aktivitas sistem</p>
-            <a href="#" class="inline-flex items-center px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">
-                <span>Generate Laporan</span>
-                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
+            <p class="text-gray-600 mb-4">Konfigurasi dan setup sistem AUCTOBID</p>
+            <a href="{{ route('admin.setup') }}" class="inline-flex items-center px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors w-full justify-center">
+                <span>Setup Sistem</span>
+                <i class="fas fa-arrow-right ml-2"></i>
             </a>
         </div>
     </div>
 
-    <!-- Quick Stats -->
+    <!-- System Overview -->
     <div class="bg-white rounded-lg shadow-md p-6">
-        <h2 class="text-xl font-semibold mb-4">Quick Statistics</h2>
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div class="text-center p-4 bg-blue-50 rounded-lg">
-                <div class="text-2xl font-bold text-blue-600">0</div>
-                <div class="text-sm text-gray-600">Total Users</div>
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6">System Overview</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <h3 class="font-semibold text-gray-700 mb-3">Administrator Capabilities</h3>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Full system access</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> User management</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Privilege management</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> System configuration</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Generate reports</li>
+                </ul>
             </div>
-            <div class="text-center p-4 bg-green-50 rounded-lg">
-                <div class="text-2xl font-bold text-green-600">0</div>
-                <div class="text-sm text-gray-600">Active Auctions</div>
-            </div>
-            <div class="text-center p-4 bg-yellow-50 rounded-lg">
-                <div class="text-2xl font-bold text-yellow-600">0</div>
-                <div class="text-sm text-gray-600">Pending Bids</div>
-            </div>
-            <div class="text-center p-4 bg-red-50 rounded-lg">
-                <div class="text-2xl font-bold text-red-600">0</div>
-                <div class="text-sm text-gray-600">Completed Auctions</div>
+            <div>
+                <h3 class="font-semibold text-gray-700 mb-3">Recent Activity</h3>
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                        <span>New user registered</span>
+                        <span class="text-gray-500">2 min ago</span>
+                    </div>
+                    <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                        <span>Auction created</span>
+                        <span class="text-gray-500">5 min ago</span>
+                    </div>
+                    <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                        <span>System backup completed</span>
+                        <span class="text-gray-500">1 hour ago</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-</div>
 @endsection
